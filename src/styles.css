@@ -432,16 +432,62 @@ p {
   }
 }
 .hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--verde-prof);
+}
+.hero-background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  z-index: 0;
+}
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 41, 23, 0.9) 0%,
+    rgba(10, 41, 23, 0.65) 40%,
+    rgba(10, 41, 23, 0.25) 75%,
+    rgba(10, 41, 23, 0.15) 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+.hero__content {
+  position: relative;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1.02fr 0.98fr;
   gap: 56px;
-  padding: 56px 0 var(--sec);
+  padding-top: 56px;
+  padding-bottom: var(--sec);
 }
 @media (max-width: 900px) {
-  .hero {
+  .hero-background-video {
+    object-position: 68% center;
+  }
+  .hero__content {
     grid-template-columns: 1fr;
     gap: 32px;
-    padding: 32px 0 64px;
+    padding-top: 32px;
+    padding-bottom: 64px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    background-image: url("/video/hero-mata-safira-poster.jpg");
+    background-size: cover;
+    background-position: center;
+  }
+  .hero-background-video {
+    display: none;
   }
 }
 .gal__main {

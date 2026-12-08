@@ -261,6 +261,7 @@ export function SalesPage() {
   const [depPaused, setDepPaused] = useState(false);
   const depTouchX = useRef<number | null>(null);
   const depVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
   const [playingVideo, setPlayingVideo] = useState<number | null>(null);
   const activeDep = depIndex % testimonials.length;
   const sealRef = useRef<HTMLImageElement>(null);
@@ -281,6 +282,26 @@ export function SalesPage() {
   useEffect(() => {
     readCampaignParameters(window.location.search, window.localStorage);
     initializeMetaPixel(agroForcaConfig.META_PIXEL_ID);
+  }, []);
+
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncVideoMotion = () => {
+      video.muted = true;
+      if (reducedMotion.matches) {
+        video.pause();
+        return;
+      }
+      const playPromise = video.play();
+      if (playPromise) void playPromise.catch(() => undefined);
+    };
+
+    if (reducedMotion.matches) syncVideoMotion();
+    reducedMotion.addEventListener("change", syncVideoMotion);
+    return () => reducedMotion.removeEventListener("change", syncVideoMotion);
   }, []);
 
   useEffect(() => {
@@ -502,66 +523,84 @@ export function SalesPage() {
       </header>
 
       <main id="topo">
-        <section className="wrap hero">
-          <div>
-            <div
-              className="gal__main"
-              data-image={selectedImage + 1}
-              onTouchStart={handleGalleryTouchStart}
-              onTouchEnd={handleGalleryTouchEnd}
-            >
-              {agroForcaConfig.GALLERY_URLS.map((url, index) =>
-                url ? (
-                  <img
-                    key={url}
-                    src={url}
-                    alt={index === selectedImage ? selectedCaption : ""}
-                    width="1024"
-                    height="1280"
-                    data-fit={index === 0 ? "cover" : "contain"}
-                    className={index === selectedImage ? "is-active" : undefined}
-                    fetchPriority={index === 0 ? "high" : undefined}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    decoding="async"
-                  />
-                ) : null,
-              )}
-              <span id="galCap" className="so-leitor" aria-live="polite">
-                {selectedCaption}
-              </span>
+        <section className="hero">
+          <video
+            ref={heroVideoRef}
+            className="hero-background-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/video/hero-mata-safira-poster.jpg"
+            aria-hidden="true"
+            tabIndex={-1}
+            disablePictureInPicture
+          >
+            <source src="/video/hero-mata-safira.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-video-overlay" aria-hidden="true" />
+          <div className="wrap hero__content">
+            <div>
+              <div
+                className="gal__main"
+                data-image={selectedImage + 1}
+                onTouchStart={handleGalleryTouchStart}
+                onTouchEnd={handleGalleryTouchEnd}
+              >
+                {agroForcaConfig.GALLERY_URLS.map((url, index) =>
+                  url ? (
+                    <img
+                      key={url}
+                      src={url}
+                      alt={index === selectedImage ? selectedCaption : ""}
+                      width="1024"
+                      height="1280"
+                      data-fit={index === 0 ? "cover" : "contain"}
+                      className={index === selectedImage ? "is-active" : undefined}
+                      fetchPriority={index === 0 ? "high" : undefined}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+                  ) : null,
+                )}
+                <span id="galCap" className="so-leitor" aria-live="polite">
+                  {selectedCaption}
+                </span>
+              </div>
             </div>
-          </div>
 
-          <div className="buy">
-            <p className="eyebrow" style={{ margin: 0 }}>
-              Mata Safira
-              <br />· 60 Gramas
-            </p>
-            <h1>
-              Sua casa merece proteção e <span className="serif">tranquilidade</span>
-            </h1>
-            <p className="buy__sub">
-              <strong className="buy__sub-destaque">Mata Safira 60 Gramas</strong> é uma solução em pó para
-              auxiliar no controle de baratas em ambientes domésticos, com aplicação prática conforme
-              as orientações do fabricante.
-            </p>
+            <div className="buy">
+              <p className="eyebrow" style={{ margin: 0 }}>
+                Mata Safira
+                <br />· 60 Gramas
+              </p>
+              <h1>
+                Sua casa merece proteção e <span className="serif">tranquilidade</span>
+              </h1>
+              <p className="buy__sub">
+                <strong className="buy__sub-destaque">Mata Safira 60 Gramas</strong> é uma solução em pó para
+                auxiliar no controle de baratas em ambientes domésticos, com aplicação prática conforme
+                as orientações do fabricante.
+              </p>
 
-            <div className="price-anchor">
-              <span className="price-anchor__old">R$ 110,00</span>
-              <span className="price-anchor__off">41% OFF</span>
-              <span className="price-anchor__por">Por apenas</span>
+              <div className="price-anchor">
+                <span className="price-anchor__old">R$ 110,00</span>
+                <span className="price-anchor__off">41% OFF</span>
+                <span className="price-anchor__por">Por apenas</span>
+              </div>
+              <div className="price">
+                <strong>{product.priceDisplay}</strong>
+                <span className="pill pill--gold">Oferta especial</span>
+              </div>
+              <PaymentFlags />
+              <p className="checkout-seguro">
+                <ShieldCheck size={15} strokeWidth={2} aria-hidden="true" />
+                Checkout seguro
+              </p>
+
+              <CheckoutLink fallbackHref="#oferta">Comprar agora</CheckoutLink>
             </div>
-            <div className="price">
-              <strong>{product.priceDisplay}</strong>
-              <span className="pill pill--gold">Oferta especial</span>
-            </div>
-            <PaymentFlags />
-            <p className="checkout-seguro">
-              <ShieldCheck size={15} strokeWidth={2} aria-hidden="true" />
-              Checkout seguro
-            </p>
-
-            <CheckoutLink fallbackHref="#oferta">Comprar agora</CheckoutLink>
           </div>
         </section>
 
