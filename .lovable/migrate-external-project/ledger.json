@@ -1,0 +1,61 @@
+{
+  "source": "code archive: pacote-agroforca.zip e IMPLEMENTAÇÃO_OFICIAL_-_AGRO_FORÇA_AGROPECUÁRIA_pasted.md",
+  "capabilities": [
+    {
+      "capability": "Official single-page Mata Safira structure, copy, styling, metadata and responsive behavior",
+      "source": "agroforca-mata-safira.html, agroforca.css, spec-agroforca.md and spec-agroforca.pdf",
+      "outcome": "Recreated the approved page in the existing TanStack Start app with the official colors, DM Sans and DM Serif Display, section order, inline styles and product metadata; computed core styles match the supplied HTML",
+      "status": "verified",
+      "next_action": "None for code migration"
+    },
+    {
+      "capability": "Six-item gallery, native FAQ, 34-second marquee, smooth anchors and mobile purchase bar after 620px",
+      "source": "HTML structure and inline script",
+      "outcome": "All interactions were exercised in Chromium; reduced motion disables the marquee, the mobile bar appears after 620px, and the offer date remains an em dash instead of renewing automatically",
+      "status": "verified",
+      "next_action": "Supply a real commercial offer date if one should be displayed"
+    },
+    {
+      "capability": "Official logo and real product photography",
+      "source": "Existing migrated Agro Força assets; the new archive contains no images",
+      "outcome": "Reused the existing real logo and first product photograph; the other five gallery positions retain the official numeric placeholders and captions",
+      "status": "pending_configuration",
+      "next_action": "Add the remaining five real gallery photographs when supplied"
+    },
+    {
+      "capability": "External Yampi checkout with campaign parameters and optional Meta Pixel",
+      "source": "Official implementation instructions and existing integration configuration",
+      "outcome": "Preserved centralized Yampi configuration, campaign tracking and analytics support; all four purchase links remain in the official demonstration state, and unconfirmed payment methods are replaced by an explicit confirmation placeholder",
+      "status": "pending_configuration",
+      "next_action": "Configure the official Yampi URL and confirmed payment methods before enabling live purchases"
+    },
+    {
+      "capability": "Contact, company, product registration, policy and order-tracking fields",
+      "source": "Official HTML placeholders and implementation instructions",
+      "outcome": "Preserved clearly marked placeholders and centralized empty configuration fields without inventing business details",
+      "status": "pending_configuration",
+      "next_action": "Fill these fields before publication when official values are supplied"
+    },
+    {
+      "capability": "Database schema, records, authentication and authorization",
+      "source": "Archive inspection and official instructions",
+      "outcome": "Not applicable: the approved landing page explicitly excludes a database, accounts and administrative features",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "Public endpoints, callbacks, webhooks, schedules and secrets",
+      "source": "Archive inspection and official instructions",
+      "outcome": "No server endpoints or credentials are present; no secrets were requested or copied",
+      "status": "not_applicable",
+      "next_action": "None"
+    },
+    {
+      "capability": "Migration verification and cutover",
+      "source": "Official acceptance criteria",
+      "outcome": "Latest build is clean; eight automated tests passed; Chromium comparison covered 320, 360, 390, 430, 768, 900, 1024, 1440 and 1920px with no horizontal overflow, console errors, failed responses or shadows",
+      "status": "verified",
+      "next_action": "Publish only after the user chooses; confirm freight, dispatch time, payment methods and outstanding business fields before publication"
+    }
+  ]
+}
