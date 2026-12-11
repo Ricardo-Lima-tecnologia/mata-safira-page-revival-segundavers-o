@@ -52,4 +52,33 @@ describe("campaign tracking", () => {
 
     expect(result.searchParams.get("fbclid")).toBe("facebook-click");
   });
+
+  it("copies campaign parameters and offer data to Yampi checkout metadata", () => {
+    readCampaignParameters("?utm_source=facebook&utm_campaign=mata-safira", localStorage);
+
+    const result = new URL(
+      buildCheckoutUrl("https://checkout.example/r/TOKEN", "", localStorage, {
+        offer: "kit-familia",
+      }),
+    );
+
+    expect(result.searchParams.get("utm_source")).toBe("facebook");
+    expect(result.searchParams.get("metadata[utm_source]")).toBe("facebook");
+    expect(result.searchParams.get("metadata[utm_campaign]")).toBe("mata-safira");
+    expect(result.searchParams.get("metadata[offer]")).toBe("kit-familia");
+  });
+
+  it("does not replace metadata already present in the checkout URL", () => {
+    readCampaignParameters("?utm_source=facebook", localStorage);
+
+    const result = new URL(
+      buildCheckoutUrl(
+        "https://checkout.example/r/TOKEN?metadata%5Butm_source%5D=checkout",
+        "",
+        localStorage,
+      ),
+    );
+
+    expect(result.searchParams.get("metadata[utm_source]")).toBe("checkout");
+  });
 });

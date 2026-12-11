@@ -60,16 +60,32 @@ export function readCampaignParameters(
   return saved;
 }
 
+export type CheckoutMetadata = Record<string, string | number | boolean | null | undefined>;
+
+function setMetadataParam(url: URL, key: string, value: string) {
+  const metadataKey = `metadata[${key}]`;
+  if (!url.searchParams.has(metadataKey)) url.searchParams.set(metadataKey, value);
+}
+
 export function buildCheckoutUrl(
   baseUrl: string,
   search: string,
   storage: CampaignStorage,
+  metadata: CheckoutMetadata = {},
 ): string {
   const url = new URL(baseUrl);
   const parameters = readCampaignParameters(search, storage);
 
   for (const [key, value] of Object.entries(parameters)) {
-    if (value && !url.searchParams.has(key)) url.searchParams.set(key, value);
+    if (!value) continue;
+    if (!url.searchParams.has(key)) url.searchParams.set(key, value);
+    setMetadataParam(url, key, value);
+  }
+
+  for (const [key, value] of Object.entries(metadata)) {
+    if (value !== null && value !== undefined && value !== "") {
+      setMetadataParam(url, key, String(value));
+    }
   }
 
   return url.toString();

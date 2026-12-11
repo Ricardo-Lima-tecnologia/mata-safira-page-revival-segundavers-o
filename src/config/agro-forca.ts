@@ -1,14 +1,22 @@
 const productImage = import.meta.env["VITE_PRODUCT_IMAGE_URL"] || "/img/mata-safira-frasco.webp";
 
 export const agroForcaConfig = {
-  CHECKOUT_YAMPI_URL: import.meta.env["VITE_CHECKOUT_YAMPI_URL"] || "",
+  CHECKOUT_YAMPI_URL:
+    import.meta.env["VITE_CHECKOUT_YAMPI_URL"] ||
+    "https://agroforca3.pay.yampi.com.br/r/NNXLR3830N",
   SITE_URL: import.meta.env["VITE_SITE_URL"] || "",
   LOGO_URL: import.meta.env["VITE_LOGO_URL"] || "/img/agro-forca-escudo.webp",
   GUARANTEE_SEAL_URL:
     import.meta.env["VITE_GUARANTEE_SEAL_URL"] || "/img/selo-garantia-7-dias.webp",
-  KIT_ECONOMICO_URL: import.meta.env["VITE_KIT_ECONOMICO_URL"] || "",
-  KIT_FAMILIA_URL: import.meta.env["VITE_KIT_FAMILIA_URL"] || "",
-  KIT_MAX_URL: import.meta.env["VITE_KIT_MAX_URL"] || "",
+  KIT_ECONOMICO_URL:
+    import.meta.env["VITE_KIT_ECONOMICO_URL"] ||
+    "https://agroforca3.pay.yampi.com.br/r/J4S4GFQMZ7",
+  KIT_FAMILIA_URL:
+    import.meta.env["VITE_KIT_FAMILIA_URL"] ||
+    "https://agroforca3.pay.yampi.com.br/r/82RKBFP7SQ",
+  KIT_MAX_URL:
+    import.meta.env["VITE_KIT_MAX_URL"] ||
+    "https://agroforca3.pay.yampi.com.br/r/JXJAAFH2J2",
   PRODUCT_IMAGE_URL: productImage,
   VSL_VIDEO_URL: import.meta.env["VITE_VSL_VIDEO_URL"] || "/video/video%20page1.mp4",
   GALLERY_URLS: [

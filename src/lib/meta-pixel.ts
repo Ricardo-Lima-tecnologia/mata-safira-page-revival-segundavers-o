@@ -50,11 +50,29 @@ export function initializeMetaPixel(pixelId: string) {
   });
 }
 
-export function trackCheckout() {
+export type CheckoutTracking = {
+  contentName?: string;
+  contentId?: string;
+  value?: number;
+  currency?: string;
+  numItems?: number;
+};
+
+export function trackCheckout(details: CheckoutTracking = {}) {
+  const contentId = details.contentId;
+  const quantity = details.numItems ?? 1;
+
   window.fbq?.("track", "InitiateCheckout", {
-    content_name: product.name,
-    value: product.price,
-    currency: product.currency,
-    num_items: 1,
+    content_name: details.contentName ?? product.name,
+    ...(contentId
+      ? {
+          content_ids: [contentId],
+          content_type: "product",
+          contents: [{ id: contentId, quantity }],
+        }
+      : {}),
+    value: details.value ?? product.price,
+    currency: details.currency ?? product.currency,
+    num_items: quantity,
   });
 }

@@ -112,6 +112,8 @@ const kitItems = [
     por: "R$ 109,90",
     eco: "Economia: R$ 19,90",
     checkout: agroForcaConfig.KIT_ECONOMICO_URL,
+    trackingName: "Mata Safira | Kit Econômico",
+    value: 109.9,
   },
   {
     name: "Kit Família",
@@ -122,6 +124,8 @@ const kitItems = [
     por: "R$ 149,90",
     eco: "Economia: R$ 44,80",
     checkout: agroForcaConfig.KIT_FAMILIA_URL,
+    trackingName: "Mata Safira | Kit Família",
+    value: 149.9,
   },
   {
     name: "Kit Max Economia",
@@ -132,6 +136,8 @@ const kitItems = [
     por: "R$ 199,90",
     eco: "Economia: R$ 124,60",
     checkout: agroForcaConfig.KIT_MAX_URL,
+    trackingName: "Mata Safira | Kit Max Economia",
+    value: 199.9,
   },
 ];
 
@@ -173,6 +179,7 @@ function CheckoutLink({
       agroForcaConfig.CHECKOUT_YAMPI_URL,
       window.location.search,
       window.localStorage,
+      { offer: "mata-safira-60g" },
     );
   }
 
@@ -974,7 +981,18 @@ export function SalesPage() {
                             event.preventDefault();
                             return;
                           }
-                          trackCheckout();
+                          event.preventDefault();
+                          trackCheckout({
+                            contentName: kit.trackingName,
+                            value: kit.value,
+                            numItems: 1,
+                          });
+                          window.location.href = buildCheckoutUrl(
+                            kit.checkout,
+                            window.location.search,
+                            window.localStorage,
+                            { offer: kit.name },
+                          );
                         }}
                       >
                         Comprar agora
