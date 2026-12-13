@@ -18,7 +18,7 @@ export const agroForcaConfig = {
     import.meta.env["VITE_KIT_MAX_URL"] ||
     "https://agroforca3.pay.yampi.com.br/r/JXJAAFH2J2",
   PRODUCT_IMAGE_URL: productImage,
-  VSL_VIDEO_URL: import.meta.env["VITE_VSL_VIDEO_URL"] || "/video/video%20page1.mp4",
+  VSL_VIDEO_URL: import.meta.env["VITE_VSL_VIDEO_URL"] || "/video/mata-safira-vsl.mp4",
   GALLERY_URLS: [
     import.meta.env["VITE_GALLERY_1_URL"] || "/img/galeria-1.webp",
     import.meta.env["VITE_GALLERY_2_URL"] || "/img/galeria-2.webp",
