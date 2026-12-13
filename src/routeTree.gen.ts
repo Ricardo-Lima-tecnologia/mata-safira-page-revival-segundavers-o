@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPurchasesRecentRouteImport } from './routes/api/purchases/recent'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPurchasesRecentRoute = ApiPurchasesRecentRouteImport.update({
+  id: '/api/purchases/recent',
+  path: '/api/purchases/recent',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/purchases/recent': typeof ApiPurchasesRecentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/purchases/recent': typeof ApiPurchasesRecentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/purchases/recent': typeof ApiPurchasesRecentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/api/purchases/recent'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/api/purchases/recent'
+  id: '__root__' | '/' | '/api/purchases/recent'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPurchasesRecentRoute: typeof ApiPurchasesRecentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/purchases/recent': {
+      id: '/api/purchases/recent'
+      path: '/api/purchases/recent'
+      fullPath: '/api/purchases/recent'
+      preLoaderRoute: typeof ApiPurchasesRecentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPurchasesRecentRoute: ApiPurchasesRecentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
