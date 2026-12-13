@@ -2283,3 +2283,19 @@ p {
     background: #ffcb1f;
   }
 }
+
+.depo2__card {
+  display: flex;
+  flex-direction: column;
+  background: #0a2917;
+  border: 1px solid rgba(255, 203, 31, 0.22);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.depo2__media {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: var(--verde-prof);
+  position: relative;
+}
+.depo2__card .depo2__media { border-radius: 0; }
