@@ -79,10 +79,20 @@ const testimonials = [
   {
     video: "/video/prova-social-1.mp4",
     poster: "/video/prova-social-1-capa.jpg",
+    stars: 5,
+    quote:
+      "Olha só o resultado! Coloquei ontem à tarde e hoje de manhã já estava funcionando. Funcionou mesmo, viu!",
+    name: "Layane Souza (BA)",
+    verified: true,
   },
   {
     video: "/video/prova-social-2.mp4",
     poster: "/video/prova-social-2-capa.jpg",
+    stars: 5,
+    quote:
+      "Usei o Mata Safira ontem, por volta das 15h, e hoje, às 10h da manhã, já estou vendo resultado!",
+    name: "Santos Rodrigues (MG)",
+    verified: true,
   },
 ];
 
@@ -964,6 +974,26 @@ export function SalesPage() {
                             <Play size={26} strokeWidth={0} fill="currentColor" />
                           </button>
                         )}
+                      </div>
+                      <div className="depo__body">
+                        <div
+                          className="depo__stars"
+                          role="img"
+                          aria-label={`Avaliação: ${item.stars} de 5 estrelas`}
+                        >
+                          {Array.from({ length: 5 }, (_, i) => (
+                            <span key={i} className={i < item.stars ? "on" : undefined}>
+                              ★
+                            </span>
+                          ))}
+                        </div>
+                        <p className="depo__quote">{item.quote}</p>
+                        <hr className="depo__hr" />
+                        <p className="depo__name">{item.name}</p>
+                        <p className="depo__verif">
+                          <ShieldCheck size={15} strokeWidth={2.4} />
+                          Compra verificada
+                        </p>
                       </div>
                     </article>
                   );
