@@ -113,7 +113,7 @@ const kitItems = [
     total: "Conteúdo total: 60g",
     de: "R$ 110,00",
     por: "R$ 64,90",
-    eco: "Economia: R$ 45,10 (41% OFF)",
+    eco: "R$ 45,10 (41% OFF)",
     checkout: agroForcaConfig.CHECKOUT_YAMPI_URL,
     trackingName: "Mata Safira 60 Gramas",
     value: 64.9,
@@ -125,7 +125,7 @@ const kitItems = [
     total: "Conteúdo total: 120g",
     de: "R$ 129,80",
     por: "R$ 109,90",
-    eco: "Economia: R$ 19,90 (15% OFF)",
+    eco: "R$ 19,90 (15% OFF)",
     checkout: agroForcaConfig.KIT_ECONOMICO_URL,
     trackingName: "Mata Safira | Kit Econômico",
     value: 109.9,
@@ -137,7 +137,7 @@ const kitItems = [
     total: "Conteúdo total: 180g",
     de: "R$ 194,70",
     por: "R$ 149,90",
-    eco: "Economia: R$ 44,80 (23% OFF)",
+    eco: "R$ 44,80 (23% OFF)",
     checkout: agroForcaConfig.KIT_FAMILIA_URL,
     trackingName: "Mata Safira | Kit Família",
     value: 149.9,
@@ -149,7 +149,7 @@ const kitItems = [
     total: "Conteúdo total: 300g",
     de: "R$ 324,50",
     por: "R$ 199,90",
-    eco: "Economia: R$ 124,60 (38% OFF)",
+    eco: "R$ 124,60 (38% OFF)",
     checkout: agroForcaConfig.KIT_MAX_URL,
     trackingName: "Mata Safira | Kit Max Economia",
     value: 199.9,
@@ -1059,7 +1059,7 @@ export function SalesPage() {
                       <p className="kits__por">
                         Por: <strong>{kit.por}</strong>
                       </p>
-                      <p className="kits__eco">{kit.eco}</p>
+                      <p className="kits__eco"><span className="kits__eco-label">Economia:</span> {kit.eco}</p>
                       <a
                         className="kits__btn"
                         href={active ? kit.checkout : "#ofertas"}

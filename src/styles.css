@@ -1815,8 +1815,11 @@ p {
 .kits__eco {
   font-size: 13px;
   font-weight: 600;
-  color: #ffffff;
+  color: #ff5252;
   margin: 0 0 18px;
+}
+.kits__eco-label {
+  color: #ffcb1f;
 }
 .kits__btn {
   margin-top: auto;
