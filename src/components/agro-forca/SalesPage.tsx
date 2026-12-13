@@ -1229,9 +1229,8 @@ export function SalesPage() {
             </div>
             <div>
               <h4>Pagamento</h4>
-              <p style={{ margin: 0, lineHeight: 1.8 }}>
-                {paymentMethods}
-                <br />
+              <PaymentFlags />
+              <p style={{ margin: "8px 0 0", lineHeight: 1.8 }}>
                 Checkout seguro
               </p>
             </div>
