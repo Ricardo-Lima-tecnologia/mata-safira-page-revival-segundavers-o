@@ -106,6 +106,18 @@ const testimonials = [
 
 const kitItems = [
   {
+    name: "Mata Safira 60g",
+    image: "/img/mata-safira-frasco.webp",
+    units: "1 unidade de Mata Safira",
+    total: "Conteúdo total: 60g",
+    de: "R$ 110,00",
+    por: "R$ 64,90",
+    eco: "Economia: R$ 45,10 (41% OFF)",
+    checkout: agroForcaConfig.CHECKOUT_YAMPI_URL,
+    trackingName: "Mata Safira 60 Gramas",
+    value: 64.9,
+  },
+  {
     name: "Kit Econômico",
     image: "/img/kit-economico.webp",
     units: "2 unidades de Mata Safira",
