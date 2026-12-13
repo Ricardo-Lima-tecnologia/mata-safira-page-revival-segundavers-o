@@ -43,13 +43,12 @@ const KIT_MAX_IMAGE = "/img/kit-max.webp";
 const COUNT_KEY = "ms_rpn_count";
 const DISABLED_KEY = "ms_rpn_disabled";
 
-const FIRST_DELAY_MS = 6000;
-const VISIBLE_MS = 5000;
+const FIRST_DELAY_MS = 5000;
+const VISIBLE_MS = 6000;
 const EXIT_MS = 400;
-const INTERVAL_MIN_MS = 20000;
-const INTERVAL_MAX_MS = 35000;
 const MAX_PER_SESSION = 5;
 const FETCH_TIMEOUT_MS = 6000;
+const INTERVAL_MS = 35000;
 const IS_DEV = import.meta.env.DEV;
 
 const PRODUCT_PRESENTATION: Record<ApiPurchase["productKey"], { image: string; alt: string }> = {
@@ -137,10 +136,6 @@ const BENEFIT_ITEMS: NotificationItem[] = [
     imageAlt: "Mata Safira 60g",
   },
 ];
-
-function randomInterval() {
-  return INTERVAL_MIN_MS + Math.floor(Math.random() * (INTERVAL_MAX_MS - INTERVAL_MIN_MS));
-}
 
 function randomMinutesAgo() {
   return 3 + Math.floor(Math.random() * 42);
@@ -290,7 +285,7 @@ export function RecentPurchaseNotification() {
       later(() => {
         setCurrent(null);
         setLeaving(false);
-        scheduleNext(randomInterval(), items, queue);
+        scheduleNext(INTERVAL_MS, items, queue);
       }, VISIBLE_MS + EXIT_MS);
     }
 
@@ -300,7 +295,7 @@ export function RecentPurchaseNotification() {
         setCurrent(null);
         setLeaving(false);
       } else {
-        scheduleNext(randomInterval(), items, queue);
+        scheduleNext(INTERVAL_MS, items, queue);
       }
     }
 
