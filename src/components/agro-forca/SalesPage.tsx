@@ -84,7 +84,7 @@ const testimonials = [
     stars: 5,
     quote:
       "Olha só o resultado! Coloquei ontem à tarde e hoje de manhã já estava funcionando. Funcionou mesmo, viu!",
-    name: "Sr.José Rio Janeiro",
+    name: "Sr José Deusdedite Rio Janeiro",
     verified: true,
   },
   {
