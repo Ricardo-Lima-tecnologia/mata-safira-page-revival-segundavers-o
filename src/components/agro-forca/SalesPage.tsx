@@ -608,7 +608,9 @@ export function SalesPage() {
                 Checkout seguro
               </p>
 
-              <CheckoutLink fallbackHref="#oferta">Comprar agora</CheckoutLink>
+              <a className="btn" href="#ofertas">
+                Comprar agora
+              </a>
             </div>
           </div>
         </section>
@@ -944,7 +946,7 @@ export function SalesPage() {
           </div>
         </section>
 
-        <section className="sec sec--ed kits" id="kits">
+        <section className="sec sec--ed kits" id="ofertas">
           <div className="wrap">
             <p className="eyebrow">Ofertas exclusivas</p>
             <h2>
@@ -975,7 +977,7 @@ export function SalesPage() {
                       <p className="kits__eco">{kit.eco}</p>
                       <a
                         className="kits__btn"
-                        href={active ? kit.checkout : "#kits"}
+                        href={active ? kit.checkout : "#ofertas"}
                         data-checkout={active ? "configurado" : "pendente"}
                         title={active ? undefined : "Checkout pendente de configuração"}
                         onClick={(event) => {

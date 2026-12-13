@@ -1695,6 +1695,7 @@ p {
 
 /* Seção de kits — vitrine de variações */
 .kits {
+  scroll-margin-top: 84px;
   background: #10381f;
   font-family: "Inter", system-ui, sans-serif;
 }
