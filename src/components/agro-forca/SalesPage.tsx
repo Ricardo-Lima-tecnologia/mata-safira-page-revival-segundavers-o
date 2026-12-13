@@ -19,6 +19,8 @@ import {
   PackageCheck,
   ShieldCheck,
   Truck,
+  MapPin,
+  Clock,
   VolumeX,
 } from "lucide-react";
 import { buildCheckoutUrl, readCampaignParameters } from "@/lib/campaign";
@@ -1182,22 +1184,19 @@ export function SalesPage() {
             <div>
               <h4>Agro Força Agropecuária</h4>
               <p style={{ margin: 0, lineHeight: 1.7 }}>
-                Razão social: {agroForcaConfig.COMPANY_LEGAL_NAME || "[preencher]"}
-                <br />
-                CNPJ: {agroForcaConfig.COMPANY_CNPJ || "[preencher]"}
-                <br />
-                Endereço: {agroForcaConfig.COMPANY_ADDRESS || "[preencher]"}
+                Razão social: {agroForcaConfig.COMPANY_LEGAL_NAME || "Agro Força Agropecuária"}
               </p>
             </div>
             <div>
               <h4>Atendimento</h4>
-              <a href={agroForcaConfig.WHATSAPP_URL || "#"}>
-                WhatsApp {agroForcaConfig.WHATSAPP_NUMBER || "[número]"}
-              </a>
-              <a href={agroForcaConfig.EMAIL_ADDRESS ? `mailto:${agroForcaConfig.EMAIL_ADDRESS}` : "#"}>
-                E-mail {agroForcaConfig.EMAIL_ADDRESS || "[endereço]"}
-              </a>
-              <p style={{ margin: 0 }}>Seg a sex, 8h às 18h</p>
+              <p style={{ margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
+                <MapPin size={15} strokeWidth={2.2} aria-hidden="true" />
+                Brasília - DF
+              </p>
+              <p style={{ margin: "6px 0 0", display: "flex", alignItems: "center", gap: 8 }}>
+                <Clock size={15} strokeWidth={2.2} aria-hidden="true" />
+                Atendimento 24 Horas
+              </p>
               <a
                 className="foot__insta"
                 href={INSTAGRAM_URL}
