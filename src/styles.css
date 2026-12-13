@@ -1852,3 +1852,314 @@ p {
 .oferta__info .payflags {
   margin: 0;
 }
+
+/* ============================================================
+   Botões flutuantes (WhatsApp + Instagram) — estilos isolados
+   ============================================================ */
+.fsb {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  z-index: 48;
+  font-family: var(--sans);
+  transition: bottom 0.25s ease;
+}
+.fsb__btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.fsb__btn:hover {
+  transform: scale(1.07);
+}
+.fsb__btn:focus-visible {
+  outline: 3px solid #ffcb1f;
+  outline-offset: 3px;
+}
+.fsb__btn svg {
+  position: relative;
+  z-index: 1;
+}
+.fsb__btn--whatsapp {
+  width: 60px;
+  height: 60px;
+  background: #25d366;
+  box-shadow:
+    0 8px 22px rgba(18, 140, 66, 0.38),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.fsb__btn--whatsapp svg {
+  width: 32px;
+  height: 32px;
+}
+.fsb__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25d366;
+  animation: fsb-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes fsb-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+.fw-balloon {
+  position: absolute;
+  right: calc(100% + 12px);
+  bottom: 6px;
+  width: max-content;
+  max-width: min(230px, calc(100vw - 110px));
+  padding: 12px 30px 12px 14px;
+  border-radius: 14px 14px 4px 14px;
+  background: #ffffff;
+  color: #1c1c1e;
+  border: 1px solid rgba(16, 56, 31, 0.1);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  animation: fw-balloon-in 0.35s ease both;
+}
+.fw-balloon p {
+  margin: 0;
+}
+.fw-balloon__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.fw-balloon__text {
+  margin-top: 3px !important;
+  font-size: 13px;
+  line-height: 1.35;
+  color: #4a4a4f;
+}
+.fw-balloon__close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8a8a8f;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.fw-balloon__close:hover {
+  background: #f1f1f3;
+  color: #1c1c1e;
+}
+@keyframes fw-balloon-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================================
+   Notificações de confiança / compras recentes — estilos isolados
+   ============================================================ */
+.rpn {
+  position: fixed;
+  left: calc(20px + env(safe-area-inset-left, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 47;
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 34px 12px 12px;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #1c1c1e;
+  border: 1px solid rgba(16, 56, 31, 0.08);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.06);
+  font-family: var(--sans);
+  animation: rpn-in 0.4s ease both;
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    bottom 0.25s ease;
+}
+.rpn--leaving {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.rpn p {
+  margin: 0;
+}
+.rpn__img {
+  flex: 0 0 52px;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #f3f5f3;
+}
+.rpn__body {
+  min-width: 0;
+}
+.rpn__demo {
+  display: inline-block;
+  margin-bottom: 3px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #fff3c4;
+  color: #7a5a00;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.rpn__title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #10381f;
+}
+.rpn__product {
+  margin-top: 2px !important;
+  font-size: 13px;
+  line-height: 1.3;
+  color: #4a4a4f;
+}
+.rpn__meta {
+  margin-top: 4px !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #1a8a45;
+}
+.rpn__check {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+.rpn__time {
+  margin-left: 4px;
+  font-weight: 400;
+  color: #8a8a8f;
+}
+.rpn__close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8a8a8f;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.rpn__close:hover {
+  background: #f1f1f3;
+  color: #1c1c1e;
+}
+@keyframes rpn-in {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Mobile: tamanhos menores e nada sobre a barra fixa de compra */
+@media (max-width: 900px) {
+  .sticky.on ~ .fsb {
+    bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  .sticky.on ~ .rpn {
+    bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-width: 640px) {
+  .fsb__btn--whatsapp {
+    width: 54px;
+    height: 54px;
+  }
+  .fsb__btn--whatsapp svg {
+    width: 29px;
+    height: 29px;
+  }
+  .rpn {
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    width: auto;
+    max-width: calc(100vw - 102px);
+    gap: 10px;
+    padding: 10px 30px 10px 10px;
+  }
+  .rpn__img {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+  }
+  .rpn__title {
+    font-size: 13px;
+  }
+  .rpn__product {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fsb__pulse,
+  .fw-balloon,
+  .rpn {
+    animation: none;
+  }
+  .fsb__btn,
+  .rpn {
+    transition: none;
+  }
+}
+
+/* Acesso discreto ao Instagram no rodapé */
+.foot a.foot__insta {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.foot a.foot__insta svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}

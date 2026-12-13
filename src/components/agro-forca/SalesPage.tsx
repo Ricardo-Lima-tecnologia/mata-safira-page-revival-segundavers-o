@@ -22,6 +22,8 @@ import {
 } from "lucide-react";
 import { buildCheckoutUrl, readCampaignParameters } from "@/lib/campaign";
 import { initializeMetaPixel, trackCheckout } from "@/lib/meta-pixel";
+import { FloatingSocialButtons, INSTAGRAM_URL } from "./FloatingSocialButtons";
+import { RecentPurchaseNotification } from "./RecentPurchaseNotification";
 
 const galleryCaptions = [
   "Embalagem Mata Safira 60 Gramas · frente",
@@ -1132,6 +1134,28 @@ export function SalesPage() {
                 E-mail {agroForcaConfig.EMAIL_ADDRESS || "[endereço]"}
               </a>
               <p style={{ margin: 0 }}>Seg a sex, 8h às 18h</p>
+              <a
+                className="foot__insta"
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                  <circle cx="12" cy="12" r="4.25" />
+                  <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
+                </svg>
+                <span>Acompanhe nosso Instagram @agro_forca</span>
+              </a>
             </div>
             <div>
               <h4>Políticas</h4>
@@ -1172,6 +1196,9 @@ export function SalesPage() {
         </div>
         <CheckoutLink fallbackHref="#pedido">Comprar</CheckoutLink>
       </div>
+
+      <FloatingSocialButtons />
+      <RecentPurchaseNotification />
     </>
   );
 }
