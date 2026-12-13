@@ -19,6 +19,7 @@ import {
   PackageCheck,
   ShieldCheck,
   Truck,
+  VolumeX,
 } from "lucide-react";
 import { buildCheckoutUrl, readCampaignParameters } from "@/lib/campaign";
 import { initializeMetaPixel, trackCheckout } from "@/lib/meta-pixel";
@@ -283,6 +284,8 @@ export function SalesPage() {
   const depTouchX = useRef<number | null>(null);
   const depVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const vslVideoRef = useRef<HTMLVideoElement>(null);
+  const [vslMuted, setVslMuted] = useState(true);
   const [playingVideo, setPlayingVideo] = useState<number | null>(null);
   const activeDep = depIndex % testimonials.length;
   const sealRef = useRef<HTMLImageElement>(null);
@@ -324,6 +327,60 @@ export function SalesPage() {
     reducedMotion.addEventListener("change", syncVideoMotion);
     return () => reducedMotion.removeEventListener("change", syncVideoMotion);
   }, []);
+
+  useEffect(() => {
+    const video = vslVideoRef.current;
+    if (!video) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    video.muted = true;
+    if (!reducedMotion.matches) {
+      const playPromise = video.play();
+      if (playPromise) void playPromise.catch(() => undefined);
+    }
+
+    const syncMutedState = () => setVslMuted(video.muted);
+    video.addEventListener("volumechange", syncMutedState);
+
+    let interacted = false;
+    const markInteracted = () => {
+      interacted = true;
+    };
+    window.addEventListener("click", markInteracted);
+    window.addEventListener("touchstart", markInteracted, { passive: true });
+    window.addEventListener("keydown", markInteracted);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry?.isIntersecting || !interacted || !video.muted) return;
+        video.muted = false;
+        video.volume = 1;
+        const playPromise = video.play();
+        if (playPromise) void playPromise.catch(() => undefined);
+        observer.disconnect();
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(video);
+
+    return () => {
+      video.removeEventListener("volumechange", syncMutedState);
+      observer.disconnect();
+      window.removeEventListener("click", markInteracted);
+      window.removeEventListener("touchstart", markInteracted);
+      window.removeEventListener("keydown", markInteracted);
+    };
+  }, []);
+
+  function enableVslSound() {
+    const video = vslVideoRef.current;
+    if (!video) return;
+    video.muted = false;
+    video.volume = 1;
+    const playPromise = video.play();
+    if (playPromise) void playPromise.catch(() => undefined);
+  }
 
   useEffect(() => {
     if (galleryPaused) return;
@@ -655,12 +712,28 @@ export function SalesPage() {
             </p>
             <div className="vsl">
               <video
+                ref={vslVideoRef}
                 controls
+                autoPlay
+                muted
+                loop
                 playsInline
-                preload="metadata"
-                poster="/img/galeria-1.webp"
+                preload="auto"
                 src={agroForcaConfig.VSL_VIDEO_URL}
               />
+              {vslMuted ? (
+                <button
+                  type="button"
+                  className="vsl__sound"
+                  onClick={enableVslSound}
+                  aria-label="Ativar som do vídeo"
+                >
+                  <span className="vsl__sound-pill">
+                    <VolumeX size={17} strokeWidth={2.2} aria-hidden="true" />
+                    Toque para ativar o som
+                  </span>
+                </button>
+              ) : null}
             </div>
           </div>
         </section>

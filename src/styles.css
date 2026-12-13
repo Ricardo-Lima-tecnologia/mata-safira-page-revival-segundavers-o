@@ -870,8 +870,45 @@ p {
   border-bottom: 0;
 }
 .vsl {
+  position: relative;
   max-width: 860px;
   margin: 0 auto;
+}
+.vsl__sound {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px 0 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+.vsl__sound-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.74);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  animation: vsl-sound-pulse 2.2s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes vsl-sound-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vsl__sound { animation: none; }
 }
 .vsl video {
   display: block;
