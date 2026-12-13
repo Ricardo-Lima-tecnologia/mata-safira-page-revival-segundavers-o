@@ -77,31 +77,12 @@ const usageSteps = [
 
 const testimonials = [
   {
-    video: "/video/depoimento-1.mp4",
-    stars: 5,
-    quote:
-      "Olha só o resultado! Coloquei ontem à tarde e hoje de manhã já estava funcionando. Funcionou mesmo, viu!",
-    name: "Layane Souza (BA)",
-    location: "",
-    verified: true,
+    video: "/video/prova-social-1.mp4",
+    poster: "/video/prova-social-1-capa.jpg",
   },
   {
-    video: "/video/depoimento-1.mp4",
-    stars: 5,
-    quote:
-      "Apliquei ontem à tarde e hoje de manhã já consegui perceber o resultado. Funcionou, viu!",
-    name: "Amanda Vasques (SP)",
-    location: "",
-    verified: true,
-  },
-  {
-    video: "/video/depoimento-1.mp4",
-    stars: 5,
-    quote:
-      "Usei o Mata Safira ontem, por volta das 15h, e hoje, às 10h da manhã, já estou vendo resultado!",
-    name: "Santos Rodrigues (MG)",
-    location: "",
-    verified: true,
+    video: "/video/prova-social-2.mp4",
+    poster: "/video/prova-social-2-capa.jpg",
   },
 ];
 
@@ -283,6 +264,7 @@ export function SalesPage() {
   const [depPaused, setDepPaused] = useState(false);
   const depTouchX = useRef<number | null>(null);
   const depVideoRefs = useRef<(HTMLVideoElement | null)[]>([]);
+  const depTrackRef = useRef<HTMLDivElement>(null);
   const heroVideoRef = useRef<HTMLVideoElement>(null);
   const vslVideoRef = useRef<HTMLVideoElement>(null);
   const [vslMuted, setVslMuted] = useState(true);
@@ -458,11 +440,6 @@ export function SalesPage() {
     else prevStep();
   }
 
-  useEffect(() => {
-    if (depPaused || playingVideo !== null || testimonials.length < 2) return;
-    const timer = window.setInterval(nextDep, 5000);
-    return () => window.clearInterval(timer);
-  }, [depPaused, depIndex, playingVideo]);
 
   function nextDep() {
     setDepAnimate(true);
@@ -505,6 +482,16 @@ export function SalesPage() {
     if (Math.abs(deltaX) < 40) return;
     if (deltaX < 0) nextDep();
     else prevDep();
+  }
+
+  function handleDepScroll() {
+    const track = depTrackRef.current;
+    if (!track) return;
+    const card = track.querySelector<HTMLElement>(".depo2__card");
+    if (!card) return;
+    const width = card.offsetWidth + 16;
+    if (width <= 16) return;
+    setDepIndex(Math.min(testimonials.length - 1, Math.round(track.scrollLeft / width)));
   }
 
   function toggleDepVideo(index: number) {
@@ -939,93 +926,53 @@ export function SalesPage() {
             </h2>
             <p className="lead">Confira as experiências de quem já comprou o Mata Safira.</p>
             <div
-              className="depo__car"
+              className="depo2"
               style={{ marginTop: 34 }}
               role="region"
               aria-roledescription="carrossel"
-              aria-label="Depoimentos de clientes"
-              onMouseEnter={() => setDepPaused(true)}
-              onMouseLeave={() => setDepPaused(false)}
-              onTouchStart={handleDepTouchStart}
-              onTouchEnd={handleDepTouchEnd}
+              aria-label="Depoimentos em vídeo de clientes"
             >
-              <div className="depo__view">
-                <div
-                  className={`depo__track ${depAnimate ? "" : "depo__track--sem-transicao"}`.trim()}
-                  style={{ "--i": depIndex } as CSSProperties}
-                  onTransitionEnd={handleDepTransitionEnd}
-                >
-                  {Array.from(
-                    { length: Math.max(testimonials.length * 2, 3) },
-                    (_, i) => testimonials[i % testimonials.length]!,
-                  ).map((item, index) => {
-                    const clone = index >= testimonials.length;
-                    const playing = playingVideo === index;
-                    return (
-                      <article className="depo__card" key={index} aria-hidden={clone}>
-                        <div className="depo__media">
-                          <video
-                            ref={(el) => {
-                              depVideoRefs.current[index] = el;
-                            }}
-                            src={item.video}
-                            playsInline
-                            preload="metadata"
-                            onEnded={() => setPlayingVideo(null)}
-                            onPause={() => setPlayingVideo((v) => (v === index ? null : v))}
+              <div
+                className="depo2__track"
+                ref={depTrackRef}
+                onScroll={handleDepScroll}
+              >
+                {testimonials.map((item, index) => {
+                  const playing = playingVideo === index;
+                  return (
+                    <article className="depo2__card" key={item.video}>
+                      <div className="depo2__media">
+                        <video
+                          ref={(el) => {
+                            depVideoRefs.current[index] = el;
+                          }}
+                          src={item.video}
+                          poster={item.poster}
+                          playsInline
+                          preload="none"
+                          controls={playing}
+                          onEnded={() => setPlayingVideo(null)}
+                          onPause={() => setPlayingVideo((v) => (v === index ? null : v))}
+                        />
+                        {!playing && (
+                          <button
+                            type="button"
+                            className="depo__play"
+                            aria-label={`Assistir depoimento ${index + 1}`}
                             onClick={() => toggleDepVideo(index)}
-                          />
-                          {!playing && (
-                            <button
-                              type="button"
-                              className="depo__play"
-                              aria-label={`Assistir depoimento ${(index % testimonials.length) + 1}`}
-                              onClick={() => toggleDepVideo(index)}
-                            >
-                              <Play size={26} strokeWidth={0} fill="currentColor" />
-                            </button>
-                          )}
-                        </div>
-                        <div className="depo__body">
-                          <div
-                            className="depo__stars"
-                            role="img"
-                            aria-label={`Avaliação: ${item.stars} de 5 estrelas`}
                           >
-                            {Array.from({ length: 5 }, (_, i) => (
-                              <span key={i} className={i < item.stars ? "on" : undefined}>
-                                ★
-                              </span>
-                            ))}
-                          </div>
-                          <p className="depo__quote">{item.quote}</p>
-                          <hr className="depo__hr" />
-                          {item.name && <p className="depo__name">{item.name}</p>}
-                          {item.location && <p className="depo__loc">{item.location}</p>}
-                          {item.verified && (
-                            <p className="depo__verif">
-                              <ShieldCheck size={15} strokeWidth={2.4} />
-                              Compra verificada
-                            </p>
-                          )}
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
+                            <Play size={26} strokeWidth={0} fill="currentColor" />
+                          </button>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
               </div>
-              <div className="depo__nav">
-                <button type="button" className="depo__seta" aria-label="Depoimento anterior" onClick={prevDep}>
-                  <ChevronLeft size={20} strokeWidth={2} />
-                </button>
-                <div className="depo__dots" aria-hidden="true">
-                  {testimonials.map((item, index) => (
-                    <span key={item.video} className={index === activeDep ? "on" : undefined} />
-                  ))}
-                </div>
-                <button type="button" className="depo__seta" aria-label="Próximo depoimento" onClick={nextDep}>
-                  <ChevronRight size={20} strokeWidth={2} />
-                </button>
+              <div className="depo__dots depo2__dots" aria-hidden="true">
+                {testimonials.map((item, index) => (
+                  <span key={item.video} className={index === depIndex ? "on" : undefined} />
+                ))}
               </div>
             </div>
           </div>
