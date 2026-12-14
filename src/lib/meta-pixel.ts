@@ -16,8 +16,11 @@ declare global {
   }
 }
 
+let pixelInitialized = false;
+
 export function initializeMetaPixel(pixelId: string) {
-  if (!pixelId || typeof window === "undefined") return;
+  if (!pixelId || typeof window === "undefined" || pixelInitialized) return;
+  pixelInitialized = true;
 
   if (!window.fbq) {
     const fbq = ((...args: unknown[]) => {
@@ -44,9 +47,11 @@ export function initializeMetaPixel(pixelId: string) {
   window.fbq("init", pixelId);
   window.fbq("track", "PageView");
   window.fbq("track", "ViewContent", {
-    content_name: product.name,
-    value: product.price,
-    currency: product.currency,
+    content_name: "Mata Safira 60g",
+    content_type: "product",
+    content_ids: ["46947701"],
+    currency: "BRL",
+    value: 64.9,
   });
 }
 

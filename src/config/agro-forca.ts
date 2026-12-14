@@ -40,7 +40,7 @@ export const agroForcaConfig = {
   DELIVERY_POLICY_URL: import.meta.env["VITE_DELIVERY_POLICY_URL"] || "",
   RETURNS_POLICY_URL: import.meta.env["VITE_RETURNS_POLICY_URL"] || "",
   TERMS_URL: import.meta.env["VITE_TERMS_URL"] || "",
-  META_PIXEL_ID: import.meta.env["VITE_META_PIXEL_ID"] || "",
+  META_PIXEL_ID: import.meta.env["VITE_META_PIXEL_ID"] || "4657225074518472",
 };
 
 export const product = {
