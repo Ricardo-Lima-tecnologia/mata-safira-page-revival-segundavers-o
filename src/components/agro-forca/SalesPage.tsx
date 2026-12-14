@@ -109,6 +109,7 @@ const kitItems = [
     eco: "R$ 45,10 (41% OFF)",
     checkout: agroForcaConfig.CHECKOUT_YAMPI_URL,
     trackingName: "Mata Safira 60 Gramas",
+    contentId: "46947701",
     value: 64.9,
   },
   {
@@ -121,6 +122,7 @@ const kitItems = [
     eco: "R$ 19,90 (15% OFF)",
     checkout: agroForcaConfig.KIT_ECONOMICO_URL,
     trackingName: "Mata Safira | Kit Econômico",
+    contentId: "46947702",
     value: 109.9,
   },
   {
@@ -133,6 +135,7 @@ const kitItems = [
     eco: "R$ 44,80 (23% OFF)",
     checkout: agroForcaConfig.KIT_FAMILIA_URL,
     trackingName: "Mata Safira | Kit Família",
+    contentId: "46947703",
     value: 149.9,
   },
   {
@@ -145,6 +148,7 @@ const kitItems = [
     eco: "R$ 124,60 (38% OFF)",
     checkout: agroForcaConfig.KIT_MAX_URL,
     trackingName: "Mata Safira | Kit Max Economia",
+    contentId: "46947704",
     value: 199.9,
   },
 ];
@@ -183,12 +187,15 @@ function CheckoutLink({
 
     event.preventDefault();
     trackCheckout();
-    window.location.href = buildCheckoutUrl(
+    const checkoutUrl = buildCheckoutUrl(
       agroForcaConfig.CHECKOUT_YAMPI_URL,
       window.location.search,
       window.localStorage,
       { offer: "mata-safira-60g" },
     );
+    window.setTimeout(() => {
+      window.location.href = checkoutUrl;
+    }, 300);
   }
 
   return (
@@ -1052,15 +1059,19 @@ export function SalesPage() {
                           event.preventDefault();
                           trackCheckout({
                             contentName: kit.trackingName,
+                            contentId: kit.contentId,
                             value: kit.value,
                             numItems: 1,
                           });
-                          window.location.href = buildCheckoutUrl(
+                          const checkoutUrl = buildCheckoutUrl(
                             kit.checkout,
                             window.location.search,
                             window.localStorage,
                             { offer: kit.name },
                           );
+                          window.setTimeout(() => {
+                            window.location.href = checkoutUrl;
+                          }, 300);
                         }}
                       >
                         Comprar agora

@@ -64,20 +64,12 @@ export type CheckoutTracking = {
 };
 
 export function trackCheckout(details: CheckoutTracking = {}) {
-  const contentId = details.contentId;
-  const quantity = details.numItems ?? 1;
-
   window.fbq?.("track", "InitiateCheckout", {
-    content_name: details.contentName ?? product.name,
-    ...(contentId
-      ? {
-          content_ids: [contentId],
-          content_type: "product",
-          contents: [{ id: contentId, quantity }],
-        }
-      : {}),
-    value: details.value ?? product.price,
-    currency: details.currency ?? product.currency,
-    num_items: quantity,
+    content_name: "Mata Safira",
+    content_type: "product",
+    content_ids: [details.contentId ?? "46947701"],
+    currency: "BRL",
+    value: details.value ?? 64.9,
+    num_items: 1,
   });
 }
